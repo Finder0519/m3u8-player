@@ -1,4 +1,4 @@
-const { app, BrowserWindow, shell, ipcMain } = require('electron');
+const { app, BrowserWindow, Menu, shell, ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -100,6 +100,32 @@ function applyUaTo(ses, cfg) {
 }
 
 /* ============================================================
+   右键菜单
+   Electron 不提供默认右键菜单（键盘快捷键可用，右键无反应），
+   这里在文本框上补上剪切/复制/粘贴/全选，选中普通文字时提供复制。
+   ============================================================ */
+function attachContextMenu(win) {
+  win.webContents.on('context-menu', (event, params) => {
+    const flags = params.editFlags || {};
+    let template;
+    if (params.isEditable) {
+      template = [
+        { role: 'cut', label: '剪切', enabled: flags.canCut },
+        { role: 'copy', label: '复制', enabled: flags.canCopy },
+        { role: 'paste', label: '粘贴', enabled: flags.canPaste },
+        { type: 'separator' },
+        { role: 'selectAll', label: '全选', enabled: flags.canSelectAll }
+      ];
+    } else if (params.selectionText && params.selectionText.trim()) {
+      template = [{ role: 'copy', label: '复制' }];
+    } else {
+      return; // 没有可操作内容时不弹空菜单
+    }
+    Menu.buildFromTemplate(template).popup({ window: win });
+  });
+}
+
+/* ============================================================
    窗口
    ============================================================ */
 function createWindow() {
@@ -127,6 +153,9 @@ function createWindow() {
 
   // 页面加载完成后再显示窗口，避免白屏闪烁（与 webdav-browser 一致）
   win.on('ready-to-show', () => win.show());
+
+  // 文本框右键菜单（剪切/复制/粘贴/全选）
+  attachContextMenu(win);
 
   // 把已保存的代理、UA 应用到本窗口会话
   applyProxyTo(win.webContents.session, proxy);
