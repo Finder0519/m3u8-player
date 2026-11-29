@@ -1,7 +1,7 @@
 /* ============================================================
    player.js
    播放器控制
-   依赖：core.js（S / now / $ / log / fmtBytes / setOverlay / hideOverlay / hintFor / probeReachability）
+   依赖：core.js（S / now / $ / log / fmtBytes / setOverlay / hintFor / probeReachability）
          cache.js（clearCache）
          downloader.js（PrefetchLoader）
    导出：M3U8.populateQuality / M3U8.updateLevelBadges
@@ -12,7 +12,7 @@
   'use strict';
   const M3U8 = window.M3U8;
   const {
-    S, now, $, log, fmtBytes, setOverlay, hideOverlay,
+    S, now, $, log, fmtBytes, setOverlay,
     ABORT, hintFor, probeReachability, clearCache, PrefetchLoader
   } = M3U8;
 
