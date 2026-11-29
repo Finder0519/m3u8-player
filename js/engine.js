@@ -1,13 +1,13 @@
 /* ============================================================
    engine.js
    引擎加载（纯本地，从 js/hls.min.js 加载，不依赖 CDN）
-   依赖：core.js（M3U8.setOverlay / M3U8.$）
+   依赖：core.js（M3U8.setOverlay）
    导出：M3U8.loadScript / M3U8.initEngine
    ============================================================ */
 (() => {
   'use strict';
   const M3U8 = window.M3U8;
-  const { $, setOverlay } = M3U8;
+  const { setOverlay } = M3U8;
 
   const LOCAL_HLS = 'js/hls.min.js';  // 本地副本，全离线加载
   const engineDot = document.getElementById('engineDot');
