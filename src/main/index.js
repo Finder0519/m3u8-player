@@ -165,7 +165,6 @@ function registerIpc() {
     return { ok: true, proxy };
   });
   ipcMain.handle('proxy:get', () => proxy);
-  ipcMain.handle('proxy:available', () => true);
 
   ipcMain.handle('ua:set', (event, cfg) => {
     ua = Object.assign({}, ua, cfg || {});
@@ -176,7 +175,6 @@ function registerIpc() {
     return { ok: true, ua };
   });
   ipcMain.handle('ua:get', () => ({ ...ua, defaultValue: DEFAULT_UA }));
-  ipcMain.handle('ua:available', () => true);
 }
 
 // 单实例锁：Windows 上再次打开程序时不另起窗口，而是聚焦已有窗口；

@@ -30,7 +30,7 @@ npm run dist    # 打包当前平台安装包：macOS 出 DMG，Windows 出 NSIS
 
 ### 2. 预加载 `src/preload/index.js`
 
-通过 `contextBridge` 只暴露 `proxyApi`（set/get/available）和 `uaApi`（set/get/available）。新增主进程能力时，需要同时改主进程 IPC、preload 暴露、渲染层；并且渲染层要像 `js/settings.js` 那样检测 `window.proxyApi` 不存在（浏览器直接打开页面）时禁用相关控件。
+通过 `contextBridge` 只暴露 `proxyApi`（set/get）和 `uaApi`（set/get）。新增主进程能力时，需要同时改主进程 IPC、preload 暴露、渲染层；并且渲染层要像 `js/settings.js` 那样检测 `window.proxyApi` 不存在（浏览器直接打开页面）时禁用相关控件。
 
 ### 3. 渲染层：根目录 `m3u8-player.html` + `js/*.js`
 
