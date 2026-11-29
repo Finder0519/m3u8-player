@@ -118,18 +118,13 @@
     $('proxyHint').textContent = '仅影响本应用';
     window.proxyApi.getProxy().then((saved) => {
       if (!saved) return;
-      // 兼容旧配置：只有 enabled 时按主进程同样的规则推断模式
-      let mode = saved.mode;
-      if (mode !== 'direct' && mode !== 'system' && mode !== 'custom') {
-        mode = saved.enabled === false ? 'direct' : (saved.host ? 'custom' : 'system');
-      }
-      setProxyMode(mode);
+      setProxyMode(saved.mode);
       $('proxyType').value = saved.type === 'socks5' ? 'socks5' : 'http';
       $('proxyHost').value = saved.host || '';
       $('proxyPort').value = saved.port || '';
       $('proxyUser').value = saved.user || '';
       $('proxyPass').value = saved.pass || '';
-      const st = statusFor({ mode, type: saved.type, host: saved.host });
+      const st = statusFor({ mode: saved.mode, type: saved.type, host: saved.host });
       setProxyStatus(st.text, st.on);
     }).catch(() => {});
   }
