@@ -54,7 +54,7 @@ npm run dist    # 打包当前平台安装包：macOS 出 DMG，Windows 出 NSIS
 - `electron.vite.config.js` 的 renderer 只对应占位页，真正的页面不经过 Vite；主进程和预加载构建到 `out/`。
 - 发布完全由 `.github/workflows/release.yml` 驱动：
   - 推送到 main（改 `docs/**` 或 `*.md` 不触发）→ `prepare` 按最新 `v*` tag 计算 patch +1、执行 `npm version` 提交、打 tag 推送 → 矩阵构建 → 汇总发布 Release。也可手动打 tag 或跑 `workflow_dispatch`。
-  - 构建矩阵目前只有 `macos-latest`（`--mac dmg --arm64`）和 `windows-latest`（`--win nsis`）。要增删平台需同步四处：`package.json` 的 `build.*`、工作流矩阵、上传/发布的 glob（`dist/*.dmg`、`dist/*.exe`）、README。
+  - 构建矩阵目前有 `macos-latest`（`--mac dmg --arm64` / `--mac dmg --x64`，x64 在 arm64 runner 上交叉打包）和 `windows-latest`（`--win nsis`）。要增删平台需同步四处：`package.json` 的 `build.*`、工作流矩阵、上传/发布的 glob（`dist/*.dmg`、`dist/*.exe`）、README。
   - macOS 没有开发者证书：`scripts/after-pack.js` 在签名无效时用 ad-hoc 证书完整封印（否则 TCC 会丢弃本地网络权限）；CI 的 Verify 步骤会校验 `.app` 的 `codesign --verify`、`_CodeSignature`、`Info.plist` 中 `NSLocalNetworkUsageDescription`，并真实挂载 DMG。
   - `package.json` 版本号由 CI 发布时自动递增并提交，通常不需要手改。
 
