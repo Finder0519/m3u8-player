@@ -3,7 +3,7 @@
 基于 Electron 的桌面 M3U8 / HLS 播放器：粘贴地址即可播放，带并发下载调度、切片预取缓存、网络代理、自定义 UA，以及实时带宽与缓存命中统计。
 
 [![Release](https://img.shields.io/github/v/release/Finder0519/m3u8-player)](https://github.com/Finder0519/m3u8-player/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-macOS%20arm64%20%7C%20Windows%20x64-informational)](#下载安装)
+[![Platform](https://img.shields.io/badge/platform-macOS%20arm64%2Fx64%20%7C%20Windows%20x64-informational)](#下载安装)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ## 为什么用桌面版
@@ -24,19 +24,20 @@
 
 ## 下载安装
 
-安装包在 [GitHub Releases](https://github.com/Finder0519/m3u8-player/releases/latest) 发布，文件名形如 `m3u8-player-<version>-mac-arm64.dmg`。
+安装包在 [GitHub Releases](https://github.com/Finder0519/m3u8-player/releases/latest) 发布，文件名形如 `m3u8-player-<version>-mac-arm64.dmg` / `m3u8-player-<version>-mac-x64.dmg`。
 
 | 平台 | 架构 | 安装包 | 说明 |
 | --- | --- | --- | --- |
 | macOS | Apple Silicon（arm64） | DMG | 拖入「应用程序」即可 |
+| macOS | Intel（x64） | DMG | 拖入「应用程序」即可 |
 | Windows | x64 | NSIS exe | 双击安装 |
 
-两个平台的安装包都没有开发者证书签名：
+各平台的安装包都没有开发者证书签名：
 
 - **macOS** 只做了 ad-hoc 签名、未公证，首次打开会提示「无法验证开发者」。在应用上右键 →「打开」，或到「系统设置 → 隐私与安全性」点「仍要打开」。
 - **Windows** 未做代码签名，SmartScreen 可能拦截，点「更多信息 → 仍要运行」。
 
-> 发布范围：自下一个版本起只构建 macOS arm64 和 Windows x64；更早的 Release 里仍能看到 `mac-x64` DMG 和 Linux AppImage 产物。
+> 发布范围：当前构建 macOS arm64 / x64（DMG）与 Windows x64（NSIS exe）。历史 Release 的产物范围不同：v1.0.11–v1.0.18 不含 Intel（`mac-x64`）DMG，更早版本另含 Linux AppImage 产物。
 
 ## 使用
 
@@ -106,7 +107,7 @@ npm run dist    # 打包当前平台的安装包（macOS 出 DMG，Windows 出 e
 
 ## 发布新版本
 
-发布流程会构建 macOS（DMG，arm64）与 Windows（NSIS exe）安装包并发布到 GitHub Releases。三种触发方式：
+发布流程会构建 macOS（DMG，arm64 与 x64）与 Windows（NSIS exe）安装包并发布到 GitHub Releases。三种触发方式：
 
 1. **push 到 main（默认）**：推送/合并到 main 即自动发布；只改 `docs/**` 或 `*.md` 的推送不触发。
 2. **一键发布**：仓库 Actions 页 → `Release` → `Run workflow`。
