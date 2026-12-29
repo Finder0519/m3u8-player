@@ -13,7 +13,7 @@
   "author": "Finder0519",
   "license": "MIT",
   "devDependencies": {
-    "electron": "45.3.0",
+    "electron": "45.8.2",
     "electron-builder": "^25.0.0",
     "electron-vite": "^6.0.0",
     "vite": "^8.3.7"
@@ -44,9 +44,17 @@
         "nsis"
       ],
       "icon": "build/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "icon": "build/icon.png",
+      "category": "AudioVideo",
+      "maintainer": "Finder0519"
     }
   },
   "allowScripts": {
-    "electron@45.3.0": true
+    "electron@45.8.2": true
   }
 }

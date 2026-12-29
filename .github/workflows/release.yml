@@ -85,16 +85,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # 发布 macOS arm64/x64（DMG）和 Windows（NSIS exe）三种产物：
-          # mac 两种架构统一在 arm64 runner 上构建（x64 为交叉打包），
-          # 使 dmg 走 APFS 镜像路径，规避 macOS 26.4+ 的 HFS+ 挂载故障
-          # （electron-builder#9615）
+          # 发布 macOS（DMG）、Linux x64（DEB）和 Windows（NSIS exe）三种产物：
+          # mac 在 arm64 runner 上构建，使 dmg 走 APFS 镜像路径，
+          # 规避 macOS 26.4+ 的 HFS+ 挂载故障（electron-builder#9615）
           - os: macos-latest
             platform: mac-arm64
             args: '--mac dmg --arm64'
-          - os: macos-latest
-            platform: mac-x64
-            args: '--mac dmg --x64'
+          - os: ubuntu-latest
+            platform: linux-x64
+            args: '--linux deb --x64'
           - os: windows-latest
             platform: win
             args: '--win nsis'
@@ -165,6 +164,7 @@ jobs:
           path: |
             dist/*.dmg
             dist/*.exe
+            dist/*.deb
           if-no-files-found: error
 
   release:
