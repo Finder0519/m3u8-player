@@ -193,7 +193,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          files=(dist/*.dmg dist/*.exe)
+          files=(dist/*.dmg dist/*.exe dist/*.deb)
           echo "::notice::待发布文件: ${files[*]:-（空）}"
           if [[ ${#files[@]} -eq 0 ]]; then
             echo "::error::dist 目录下没有找到可发布的安装包，实际内容: $(ls dist 2>&1 | tr '\n' ' ')"
